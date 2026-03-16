@@ -9,6 +9,22 @@ header {
     margin-bottom: 40px;
     text-align: center;
 }
+input {  
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+button { 
+    display:inline-block;
+    text-decoration: none;
+    background-color: #28a745;
+    color: white;
+    margin-top: 10px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem; cursor: pointer;
+}
 /* --- СЕТКА (GRID) --- */
 .gallery-grid {
     display: grid;
@@ -34,6 +50,15 @@ header {
     transform: translateY(-5px); /* При наведении карточка чуть взлетает */
 }
 /* Место для будущего 3D-вьювера или скриншота */
+.model_preview {
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    height: 300px;
+    background: radial-gradient(circle, #aee0e4,#a5caec);
+
+}
+
 .card-preview {
     position: relative;
     cursor: pointer;
@@ -158,6 +183,17 @@ header {
     align-items: center;
     flex-wrap: wrap; /* Чтобы на мобильном переносилось */
 }
+.upload_toolbar {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    margin-bottom: 30px;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    flex-wrap: wrap; /* Чтобы на мобильном переносилось */
+}
 .search-input {
     flex-grow: 1; /* Занимает всё свободное место */
     padding: 10px 15px;
@@ -232,4 +268,47 @@ header {
 @keyframes slideIn {
     from { transform: translateX(100%); opacity: 0; }
     to { transform: translateX(0); opacity: 1; }
+}
+.back{
+    display:inline-block;
+    text-decoration: none;
+    background-color: #28a745;
+    color: white;
+    margin-top: 10px;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+  
+    
+}
+form  { display: block;    align-self: center;  align-content: center; text-align: center;}
+
+
+
+.form-group{
+    display:block;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5; /* Светло-серый фон */
+    
+    padding: 20px;
+    margin-bottom: 1rem;
+    padding: 8px 16px;
+    margin-top: 10px;
+   align-self: center;
+   align-content: center;
+   
+}
+.preview-container{
+    position: relative;
+    background-size:cover;
+    width: 300px; 
+    height: 200px;
+    background-position: center;
+    height: 200px;
+    background: radial-gradient(circle, #eaf1f1,#d5dbe0);
+    display:inline-block;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    font-size: 2rem;
 }

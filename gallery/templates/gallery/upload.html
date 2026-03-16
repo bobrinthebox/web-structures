@@ -1,54 +1,103 @@
 
-
-<!DOCTYPE html>
-<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <title>Загрузка модели</title>
-    
-    
-    
-    <!-- Простой CSS для наглядности (пока без внешних файлов) -->
-    <style>
-        body { font-family: sans-serif; max-width: 600px; margin: 2rem auto; padding: 0
-        1rem; }
-        .form-group { margin-bottom: 1rem; }
-        button { padding: 10px 20px; cursor: pointer; }
-    </style>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+      
+   
+     {% load static %}
+    <link rel="stylesheet" href="{% static 'gallery\style.css' %}">
 </head>
 <body>
+    <header>
     <h1>Загрузить новую 3D модель</h1>
+    
+    </header>
+    <main>
+        
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-group">
+                    <p>
+                        <label for="id_title"> Название модели: </label>
+                        <input type = "text" name = "title" class="form-control" placeholder="Название модели" maxlength="200" required if="id_title">
+                    </p>
+                    
+                    <p>
+                    <label for="id_file">3D Файл:</label>
+                    <input type="file" name="file" required id="id_file">
+                    </p>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <p align="center">Авто-генерация превью:</p>
+                    <!-- Сюда JS вставит Canvas с 3D моделью -->
+                    <div id="preview-container" class="preview-container">
+                        <span style="display: block; padding: 80px 0; text-align: center; color:
+                        #999;">Выберите файл...</span>
+                    </div>
+                    <!-- СКРЫТОЕ ПОЛЕ (Сюда JS запишет длинную строку base64) -->
+                    <input type="hidden" name="image_data" id="id_image_data">
+                </div>
+                <button class = "btn" type="submit" id="submit-btn" disabled>Загрузить в базу</button>
+            </form>
+        
+        <p align="center">
+            
+            <a href="{% url 'home' %}" class="back" >Назад</a>
+        </p>
+         
+         {% load static %}
+    
+    <script type="module" src="{% static 'gallery/js/autothumb.js' %}"></script>
+    
+    
+    </main>
     <!--
         1. method="post": Чтобы отправить данные.
         2. enctype="multipart/form-data": ОБЯЗАТЕЛЬНО для файлов!
     -->
-        
+<!--  
     <form method="post" enctype="multipart/form-data">
-        <!-- Защита от хакеров -->
+         Защита от хакеров 
         {% csrf_token %}
-         <div class="form-group">
-        {{ form.as_p }}
-    </div>
-
-    <!-- БЛОК ПРЕВЬЮ (Новый) -->
-        <div style="margin-bottom: 20px;">
-            <p>Авто-генерация превью:</p>
-
-            <!-- Сюда JS вставит Canvas с 3D моделью -->
-            <div id="preview-container" style="width: 300px; height: 200px; background: #eee; border: 1px solid #ccc;">
+         <div class="upload_toolbar">
+                         1. Поле поиска 
+                value="{{ request.GET.q }}" - это Sticky UI.
+                    Мы оставляем текст в поле после перезагрузки страницы
+                <input type="text" name="title" class="search-input"
+                    placeholder="Название модели" required id = "id_title"
+                    >
+                    
+            </div>
+            <div class = "upload_toolbar" style="display: flex; width: 100%; gap:
+                        10px; align-items: center;">
+                        <label for="id_file"> 3D файл: </label>
+                        <input type = "file" name = "file" required id = "id_file">
+            </div>
+                     
+     БЛОК ПРЕВЬЮ (Новый) 
+        
+             Сюда JS вставит Canvas с 3D моделью 
+            <div class = "model_preview" id="preview-container">
         
             <span style="display: block; padding: 80px 0; text-align: center; color: #999;">Выберите файл...</span>
 
         </div>
-         <!-- СКРЫТОЕ ПОЛЕ (Сюда JS запишет длинную строку base64) -->
+          СКРЫТОЕ ПОЛЕ (Сюда JS запишет длинную строку base64) 
             <input type="hidden" name="image_data" id="id_image_data">
-    </div>
-    <!-- Кнопка отправки (блокируем её, пока не сгенерируется картинка) -->
-    <button type="submit" id="submit-btn" disabled>Загрузить в базу</button>
-    <!-- ... -->
-    <!-- Подключаем скрипт-генератор (создадим его на следующем шаге) -->
-    <!-- Важно: type="module", чтобы работали импорты Three.js -->
     
+     Кнопка отправки (блокируем её, пока не сгенерируется картинка) 
+    <button class = "btn" type="submit" id="submit-btn" disabled>Загрузить в базу</button>
+     
+     Подключаем скрипт-генератор (создадим его на следующем шаге) 
+     Важно: type="module", чтобы работали импорты Three.js 
     
 
    
@@ -65,5 +114,8 @@
     <script type="module" src="{% static 'gallery/js/autothumb.js' %}"></script>
 
     <a href="{% url 'home' %}">← Назад в галерею</a>
+     <a href="{% url 'home' %}" class="btn" style="background-color: #28a745;">← Назад в галерею</a>
+-->  
 </body>
 </html>
+
